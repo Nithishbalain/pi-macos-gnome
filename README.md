@@ -1,22 +1,14 @@
 # Macos 27 for raspberry pi 5
 
-Lightweight macOS-inspired GNOME Shell patches and `dconf` presets tuned for Raspberry Pi (Ubuntu Desktop).
+- **Storage:** 16GB storage minimum
+- **Memory:** 8GB RAM minimum
 
-## Required upstream extensions
+## Download & Flash
 
-* `blur-my-shell@aunetx`
-* `dash-to-dock@https://gmail.com`
-* `global-menu@unmade.space`
-* `macos-control-center@keyunge.dev`
-* `CustomizeClockOnLockScreen@pratap.fastmail.fm`
-
-## Install / Uninstall
-
-```bash
-./install.sh
-./uninstall.sh
-```
-
-## Security note
-
-`install.sh` installs `/usr/local/bin/check-unlock.py` owned by `root:root` (`0755`) and grants passwordless `sudo` strictly to that file in `/etc/sudoers.d/check-unlock` (`0440`). Keep `/usr/local/bin/check-unlock.py` non-writable by non-root users.
+1. Download every `macos27-pi5.img.xz.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
+2. Join the parts and verify the checksum:
+   ```bash
+   cat macos27-pi5.img.xz.part-* > macos27-pi5.img.xz
+   sha256sum -c SHA256SUMS.txt
+   ```
+3. Flash `macos27-pi5.img.xz` directly onto a 16GB+ microSD card, NVMe SSD, or USB drive using Raspberry Pi Imager (Use custom) or Balena Etcher.
