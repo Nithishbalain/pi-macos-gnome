@@ -2,6 +2,8 @@
 
 > **Early Beta** — just starting out, expect rough edges and frequent changes.
 
+![Lock Screen](screenshots/lockscreen.png)
+
 - **Storage:** 16GB storage minimum
 - **Memory:** 8GB RAM minimum
 - **Default login:** `pi` / `raspberry` (change it after first boot with `passwd`)
