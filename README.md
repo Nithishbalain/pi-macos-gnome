@@ -4,6 +4,7 @@
 
 - **Storage:** 16GB storage minimum
 - **Memory:** 8GB RAM minimum
+- **Default login:** `nb12` / `raspberry` (change it after first boot with `passwd`)
 
 ## Download & Flash
 
