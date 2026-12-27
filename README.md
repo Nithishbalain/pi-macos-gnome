@@ -10,6 +10,12 @@
 - **Memory:** 8GB RAM minimum
 - **Default login:** `pi` / `raspberry` (change it after first boot with `passwd`)
 
+## Included Features
+
+- Spotlight-style quick search
+- Glass Control Center toggles
+- Dock, top bar, icons, and lock screen
+
 ## Download & Flash
 
 1. Download every `macos27-pi5.img.zst.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
