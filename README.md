@@ -1,14 +1,20 @@
 # Macos 27 for raspberry pi 5
 
+> **Early Beta** — just starting out, expect rough edges and frequent changes.
+
 - **Storage:** 16GB storage minimum
 - **Memory:** 8GB RAM minimum
 
 ## Download & Flash
 
-1. Download every `macos27-pi5.img.xz.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
-2. Join the parts and verify the checksum:
+1. Download every `macos27-pi5.img.zst.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
+2. Join the parts:
    ```bash
-   cat macos27-pi5.img.xz.part-* > macos27-pi5.img.xz
-   sha256sum -c SHA256SUMS.txt
+   cat macos27-pi5.img.zst.part-* > macos27-pi5.img.zst
    ```
-3. Flash `macos27-pi5.img.xz` directly onto a 16GB+ microSD card, NVMe SSD, or USB drive using Raspberry Pi Imager (Use custom) or Balena Etcher.
+3. Verify the checksums and decompress:
+   ```bash
+   sha256sum -c SHA256SUMS.txt
+   zstd -d macos27-pi5.img.zst
+   ```
+4. Flash `macos27-pi5.img` onto a 16GB+ microSD card, NVMe SSD, or USB drive using Raspberry Pi Imager (**Use custom**) or Balena Etcher.
