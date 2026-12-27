@@ -2,6 +2,8 @@
 
 > **Early Beta** — just starting out, expect rough edges and frequent changes.
 
+![Desktop](screenshots/desktop.png)
+
 ![Lock Screen](screenshots/lockscreen.png)
 
 - **Storage:** 16GB storage minimum
