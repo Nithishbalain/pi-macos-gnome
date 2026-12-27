@@ -18,4 +18,4 @@
    sha256sum -c SHA256SUMS.txt
    zstd -d macos27-pi5.img.zst
    ```
-4. Flash `macos27-pi5.img` onto a 16GB+ microSD card, NVMe SSD, or USB drive using Raspberry Pi Imager (**Use custom**) or Balena Etcher.
+4. In Raspberry Pi Imager (**Edit Settings**), set username `pi` and your own password, then flash `macos27-pi5.img` onto a 16GB+ microSD card, NVMe SSD, or USB drive using Raspberry Pi Imager (**Use custom**) or Balena Etcher.
