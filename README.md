@@ -12,7 +12,8 @@ It replaces the default Ubuntu look with redesigned menus, docks, icons, and lay
 ## This project is currently Early Beta (v0.1) and focused on stability and simplicity rather than animations or advanced effects.
 
 ## What This Project Does
-pi‑macos‑gnome applies a full macOS‑style visual overhaul to Ubuntu GNOME on Raspberry Pi 5:
+- **Login:** Set your own username and password during flashing in Raspberry Pi Imager (`pi` / `raspberry` fallback only if flashed without OS Customization)
+
 
 Replaces the default GNOME dock with a macOS‑like dock
 
