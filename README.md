@@ -49,9 +49,11 @@ The goal is to make “boring Ubuntu” look clean, polished, and familiar — w
    ```bash
    cat macos27-pi5.img.zst.part-* > macos27-pi5.img.zst
    ```
-3. Verify the checksums and decompress:
+3. Verify the checksum and decompress:
    ```bash
    sha256sum -c SHA256SUMS.txt
    zstd -d macos27-pi5.img.zst
    ```
-4. In Raspberry Pi Imager (**Edit Settings**), set username `pi` and your own password, then flash `macos27-pi5.img` onto a 16GB+ microSD card, NVMe SSD, or USB drive using Raspberry Pi Imager (**Use custom**) or Balena Etcher.
+4. Flash `macos27-pi5.img` with **Raspberry Pi Imager** (`Choose OS` → `Use custom`), then select **Edit Settings** in OS Customization to set your own username, password, Wi-Fi, and SSH keys before writing.
+5. If you flash with a tool that skips OS Customization (such as `dd` or Balena Etcher), the fallback login is `pi` / `raspberry`—change it right away on first boot with `passwd`.
+
