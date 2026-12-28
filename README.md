@@ -1,10 +1,36 @@
-# Macos 27 for raspberry pi 5
+# pi‑macos‑gnome — macOS‑style GNOME for Raspberry Pi 5
 
 > **Early Beta** — just starting out, expect rough edges and frequent changes.
 
 ![Desktop](screenshots/desktop.png)
 
 ![Lock Screen](screenshots/lockscreen.png)
+
+## pi‑macos‑gnome transforms a standard Ubuntu GNOME desktop on the Raspberry Pi 5 into a clean, polished, macOS‑inspired environment.
+It replaces the default Ubuntu look with redesigned menus, docks, icons, and layout choices to create a simple, elegant macOS‑like experience.
+
+## This project is currently Early Beta (v0.1) and focused on stability and simplicity rather than animations or advanced effects.
+
+## What This Project Does
+pi‑macos‑gnome applies a full macOS‑style visual overhaul to Ubuntu GNOME on Raspberry Pi 5:
+
+Replaces the default GNOME dock with a macOS‑like dock
+
+Applies macOS‑style menu bar layout
+
+Installs macOS‑inspired icons
+
+Adjusts GNOME settings to match macOS behavior
+
+Provides a pre‑built image you can flash directly to your Pi 5
+
+Offers a terminal‑based setup for users who prefer manual installation
+
+The goal is to make “boring Ubuntu” look clean, polished, and familiar — without requiring users to configure everything themselves.
+
+
+
+
 
 - **Storage:** 16GB storage minimum
 - **Memory:** 8GB RAM minimum
