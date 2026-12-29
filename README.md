@@ -12,7 +12,6 @@ It replaces the default Ubuntu look with redesigned menus, docks, icons, and lay
 ## This project is currently Early Beta (v0.1) and focused on stability and simplicity rather than animations or advanced effects.
 
 ## What This Project Does
-- **Login:** Set your own username and password during flashing in Raspberry Pi Imager (`pi` / `raspberry` fallback only if flashed without OS Customization)
 
 
 Replaces the default GNOME dock with a macOS‑like dock
@@ -23,7 +22,7 @@ Installs macOS‑inspired icons
 
 Adjusts GNOME settings to match macOS behavior
 
-Provides a pre‑built image you can flash directly to your Pi 5
+A pre-built image is planned (temporarily unavailable while it is rebuilt)
 
 Offers a terminal‑based setup for users who prefer manual installation
 
@@ -34,8 +33,7 @@ The goal is to make “boring Ubuntu” look clean, polished, and familiar — w
 
 
 - **Storage:** 16GB storage minimum
-- **Memory:** 4GB RAM minimum / 8GB RAM strongly reccomended
-- **Default login:** `pi` / `raspberry` (change it after first boot with `passwd`)
+- **Memory:** 8GB RAM for Prism; Air targets 4GB (not yet tested)
 
 ## Included Features
 
@@ -87,10 +85,6 @@ Because pi‑macos‑gnome is still in early beta, a few rough edges are expecte
 - Control Center blur may appear inconsistent depending on GPU memory split and Wayland session.
 - Occasional flicker when opening the overview or switching workspaces on Prism edition.
 
-### Image Flashing & Login
-- If flashed without OS Customization (e.g., `dd`, Balena Etcher), the fallback login is `pi` / `raspberry` — users sometimes miss this and think the image is broken.
-- Wi‑Fi settings may not persist if OS Customization is skipped.
-
 ### Miscellaneous
 - Lock screen blur may temporarily disable after GNOME updates until presets are reapplied.
 - Spotlight search may lag during the first few uses while indexing finishes.
@@ -98,20 +92,9 @@ Because pi‑macos‑gnome is still in early beta, a few rough edges are expecte
 
 Again, as this is in beta, this is a work in progress, please let us know how it works out.
 
-## Option 1: Download & Flash
+## Option 1: Disk Image
 
-1. Download every `macos27-pi5.img.zst.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
-2. Join the parts:
-   ```bash
-   cat macos27-pi5.img.zst.part-* > macos27-pi5.img.zst
-   ```
-3. Verify the checksum and decompress:
-   ```bash
-   sha256sum -c SHA256SUMS.txt
-   zstd -d macos27-pi5.img.zst
-   ```
-4. Flash `macos27-pi5.img` with **Raspberry Pi Imager** (`Choose OS` → `Use custom`), then select **Edit Settings** in OS Customization to set your own username, password, Wi-Fi, and SSH keys before writing.
-5. If you flash with a tool that skips OS Customization (such as `dd` or Balena Etcher), the fallback login is `pi` / `raspberry`—change it right away on first boot with `passwd`.
+Temporarily unavailable while it is rebuilt. Use Option 2 for now.
 
 ## Option 2: Setup Wizard (Scripts & Presets Only)
 
