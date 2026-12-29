@@ -96,6 +96,8 @@ Because pi‑macos‑gnome is still in early beta, a few rough edges are expecte
 - Spotlight search may lag during the first few uses while indexing finishes.
 
 
+Again, as this is in beta, this is a work in progress, please let us know how it works out.
+
 ## Download & Flash
 
 1. Download every `macos27-pi5.img.zst.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
