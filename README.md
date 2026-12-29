@@ -42,6 +42,29 @@ The goal is to make “boring Ubuntu” look clean, polished, and familiar — w
 - Spotlight-style quick search
 - Glass Control Center toggles
 - Dock, top bar, icons, and lock screen
+## Editions: Prism vs. Air
+
+| Edition | Recommended RAM | Visual Profile |
+| :--- | :--- | :--- |
+| **Prism** | **8GB+** | Full liquid-glass setup with live `blur-my-shell` blur and desktop animations |
+| **Air** | **4GB** | Lightweight setup with live blur and animations turned off (`dconf/air.ini`) |
+
+Pull and run either edition bundle using [ORAS](https://oras.land):
+
+```bash
+# Prism (8GB+ RAM)
+oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.2-beta-prism
+tar -xzf pi-macos-gnome-v0.2-beta-prism.tar.gz
+cd pi-macos-gnome-v0.2-beta-prism && ./install.sh --prism
+
+# Air (4GB RAM)
+oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.2-beta-air
+tar -xzf pi-macos-gnome-v0.2-beta-air.tar.gz
+cd pi-macos-gnome-v0.2-beta-air && ./install.sh --air
+```
+
+> **Note on Air:** The **Air** edition has not been tested on a 4GB Raspberry Pi 5 yet. If you give it a try, your feedback on speed, visuals, or any bugs would be greatly appreciated—please share how it runs in **Issues** or **Discussions**.
+
 
 ## Download & Flash
 
