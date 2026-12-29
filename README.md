@@ -50,7 +50,7 @@ The goal is to make “boring Ubuntu” look clean, polished, and familiar — w
 | **Air** | **4GB** | Lightweight setup with live blur and animations turned off (`dconf/air.ini`) |
 
 Pull and run either edition bundle using [ORAS](https://oras.land):
-![ok now just make both pictures even](screenshots/ok now just make both pictures even.png)
+(screenshots/ok now just make both pictures even.jpg)
 ```bash
 # Prism (8GB+ RAM)
 oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.2-beta-prism
