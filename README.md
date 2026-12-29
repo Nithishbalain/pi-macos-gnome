@@ -66,7 +66,7 @@ tar -xzf pi-macos-gnome-v0.2-beta-air.tar.gz
 cd pi-macos-gnome-v0.2-beta-air && ./install.sh --air
 ```
 
-> **Note on Air:** The **Air** edition has not been tested on a 4GB Raspberry Pi 5 yet. If you give it a try, your feedback on speed, visuals, or any bugs would be greatly appreciated—please share how it runs in **Issues** or **Discussions**.
+> **Note on Air:** The **Air** edition has not been tested on a 4GB Raspberry Pi 5 yet as it is in beta v0.1. If you give it a try, your feedback on speed, visuals, or any bugs would be greatly appreciated—please share how it runs in **Issues** or **Discussions**. Thank you!
 
 
 ## Download & Flash
