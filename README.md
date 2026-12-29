@@ -34,7 +34,7 @@ The goal is to make “boring Ubuntu” look clean, polished, and familiar — w
 
 
 - **Storage:** 16GB storage minimum
-- **Memory:** 8GB RAM minimum
+- **Memory:** 4GB RAM minimum / 8GB RAM strongly reccomended
 - **Default login:** `pi` / `raspberry` (change it after first boot with `passwd`)
 
 ## Included Features
