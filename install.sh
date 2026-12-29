@@ -1,5 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
+EDITION="prism"
+for arg in "$@"; do
+  case "$arg" in
+    --air) EDITION="air" ;;
+    --prism) EDITION="prism" ;;
+    *)
+      echo "Usage: $0 [--prism | --air]"
+      exit 1
+      ;;
+  esac
+done
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+echo "Installing pi-macos-gnome (${EDITION} edition)..."
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_USER="${SUDO_USER:-$USER}"
