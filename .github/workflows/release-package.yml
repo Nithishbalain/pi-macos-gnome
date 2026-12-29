@@ -16,16 +16,19 @@ jobs:
       - uses: oras-project/setup-oras@v1
         with:
           version: 1.2.2
-      - name: Build and push package to GHCR
+      - name: Build and push Prism and Air packages to GHCR
         run: |
-          TAG="v0.1-beta"
-          OUT="/tmp/pi-macos-gnome-${TAG}.tar.gz"
-          tar --exclude='./.git' --exclude='./.github' --exclude='./screenshots' \
-            --transform="s|^\.|pi-macos-gnome-${TAG}|" \
-            -czf "${OUT}" .
-          cp "${OUT}" "pi-macos-gnome-${TAG}.tar.gz"
+          BASE_TAG="v0.2-beta"
           echo "${{ github.token }}" | oras login --username "${{ github.actor }}" --password-stdin ghcr.io
-          oras push "ghcr.io/nithishbalain/pi-macos-gnome:${TAG}" \
-            --annotation "org.opencontainers.image.source=https://github.com" \
-            --artifact-type application/vnd.pi-macos-gnome.bundle \
-            "pi-macos-gnome-${TAG}.tar.gz"
+          for EDITION in prism air; do
+            TAG="${BASE_TAG}-${EDITION}"
+            OUT="/tmp/pi-macos-gnome-${TAG}.tar.gz"
+            tar --exclude='./.git' --exclude='./.github' --exclude='./screenshots' \
+              --transform="s|^\.|pi-macos-gnome-${TAG}|" \
+              -czf "${OUT}" .
+            cp "${OUT}" "pi-macos-gnome-${TAG}.tar.gz"
+            oras push "ghcr.io/nithishbalain/pi-macos-gnome:${TAG}" \
+              --annotation "org.opencontainers.image.source=https://github.com" \
+              --artifact-type application/vnd.pi-macos-gnome.bundle \
+              "pi-macos-gnome-${TAG}.tar.gz"
+          done
