@@ -19,9 +19,9 @@ jobs:
       - name: Build and push package to GHCR
         run: |
           TAG="v0.1-beta"
-          mkdir -p "dist/pi-macos-gnome-${TAG}"
-          cp -r dconf scripts install.sh uninstall.sh LICENSE README.md "dist/pi-macos-gnome-${TAG}/"
-          tar -C dist -czf "pi-macos-gnome-${TAG}.tar.gz" "pi-macos-gnome-${TAG}"
+          tar --exclude='./.git' --exclude='./.github' --exclude='./screenshots' \
+            --transform="s|^\.|pi-macos-gnome-${TAG}|" \
+            -czf "pi-macos-gnome-${TAG}.tar.gz" .
           echo "${{ github.token }}" | oras login --username "${{ github.actor }}" --password-stdin ghcr.io
           oras push "ghcr.io/nithishbalain/pi-macos-gnome:${TAG}" \
             --annotation "org.opencontainers.image.source=https://github.com" \
