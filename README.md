@@ -98,7 +98,7 @@ Because pi‑macos‑gnome is still in early beta, a few rough edges are expecte
 
 Again, as this is in beta, this is a work in progress, please let us know how it works out.
 
-## Download & Flash
+## Option 1: Download & Flash
 
 1. Download every `macos27-pi5.img.zst.part-*` file and `SHA256SUMS.txt` from the **Releases** tab.
 2. Join the parts:
@@ -113,11 +113,25 @@ Again, as this is in beta, this is a work in progress, please let us know how it
 4. Flash `macos27-pi5.img` with **Raspberry Pi Imager** (`Choose OS` → `Use custom`), then select **Edit Settings** in OS Customization to set your own username, password, Wi-Fi, and SSH keys before writing.
 5. If you flash with a tool that skips OS Customization (such as `dd` or Balena Etcher), the fallback login is `pi` / `raspberry`—change it right away on first boot with `passwd`.
 
-## Quick Bundle (Scripts & Presets Only)
+## Option 2: Setup Wizard (Scripts & Presets Only)
 
-Pull just the `v0.1-beta` bundle from GitHub Packages using [ORAS](https://oras.land):
+Pull either `v0.2-beta` bundle from GitHub Packages using [ORAS](https://oras.land) (`v0.2-beta-prism` for 8GB+ RAM or `v0.2-beta-air` for 4GB RAM) and extract it:
 
 ```bash
-oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.1-beta
-tar -xzf pi-macos-gnome-v0.1-beta.tar.gz
+# Prism (8GB+ RAM)
+oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.2-beta-prism
+tar -xzf pi-macos-gnome-v0.2-beta-prism.tar.gz
+cd pi-macos-gnome-v0.2-beta-prism
+
+# Or Air (4GB RAM)
+oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.2-beta-air
+tar -xzf pi-macos-gnome-v0.2-beta-air.tar.gz
+cd pi-macos-gnome-v0.2-beta-air
+```
+
+Instead of picking flags manually, run `setup-wizard.sh` from inside the repo or extracted bundle folder. It detects your Raspberry Pi model and RAM, lets you choose **Prism** or **Air**, applies the matching preset and icon theme, enables the GNOME extensions, checks GPU memory and Wayland, and offers to reboot when finished:
+
+```bash
+chmod +x setup-wizard.sh
+./setup-wizard.sh
 ```
