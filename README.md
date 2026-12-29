@@ -68,6 +68,33 @@ cd pi-macos-gnome-v0.2-beta-air && ./install.sh --air
 
 > **Note on Air:** The **Air** edition has not been tested on a 4GB Raspberry Pi 5 yet as it is in beta v0.1. If you give it a try, your feedback on speed, visuals, or any bugs would be greatly appreciated—please share how it runs in **Issues** or **Discussions**. Thank you!
 
+## Known Issues (Early Beta)
+
+Because pi‑macos‑gnome is still in early beta, a few rough edges are expected. These are the current known issues:
+
+### GNOME & Extensions
+- blur‑my‑shell may stutter during heavy load on the Raspberry Pi 5, especially with Prism edition.
+- GNOME extensions may disable themselves after system updates; a reboot usually restores them.
+- Dock behavior may briefly glitch when switching between Wayland/X11 sessions or after extension reloads.
+
+### Performance & Hardware
+- First boot may take longer than expected while GNOME initializes presets and caches.
+- 4GB Pi 5 performance is unverified for the Air edition; memory pressure may cause slowdowns.
+- Live blur effects can spike CPU usage when multiple windows overlap or when dragging windows.
+
+### Visual & Theming
+- Some icons may not apply immediately until logout/login.
+- Control Center blur may appear inconsistent depending on GPU memory split and Wayland session.
+- Occasional flicker when opening the overview or switching workspaces on Prism edition.
+
+### Image Flashing & Login
+- If flashed without OS Customization (e.g., `dd`, Balena Etcher), the fallback login is `pi` / `raspberry` — users sometimes miss this and think the image is broken.
+- Wi‑Fi settings may not persist if OS Customization is skipped.
+
+### Miscellaneous
+- Lock screen blur may temporarily disable after GNOME updates until presets are reapplied.
+- Spotlight search may lag during the first few uses while indexing finishes.
+
 
 ## Download & Flash
 
