@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
 EDITION="prism"
 for arg in "$@"; do
   case "$arg" in
@@ -12,10 +13,9 @@ for arg in "$@"; do
   esac
 done
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "Installing pi-macos-gnome (${EDITION} edition)..."
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_USER="${SUDO_USER:-$USER}"
 TARGET_HOME="$(eval echo "~$TARGET_USER")"
 EXT_DIR="$TARGET_HOME/.local/share/gnome-shell/extensions"
@@ -37,7 +37,13 @@ CC_EXT="$EXT_DIR/macos-control-center@keyunge.dev"
 GM_EXT="$EXT_DIR/global-menu@unmade.space"
 CK_EXT="$EXT_DIR/CustomizeClockOnLockScreen@pratap.fastmail.fm"
 
-for f in   "$CC_EXT/extension.js"   "$CC_EXT/icons.js"   "$CC_EXT/spotlight.js"   "$CC_EXT/stylesheet.css"   "$GM_EXT/stylesheet.css"   "$CK_EXT/clock-split.js"; do
+for f in \
+  "$CC_EXT/extension.js" \
+  "$CC_EXT/icons.js" \
+  "$CC_EXT/spotlight.js" \
+  "$CC_EXT/stylesheet.css" \
+  "$GM_EXT/stylesheet.css" \
+  "$CK_EXT/clock-split.js"; do
   backup_once "$f"
 done
 
@@ -49,4 +55,10 @@ fi
 
 dconf load /org/gnome/shell/extensions/blur-my-shell/ < "$REPO_DIR/dconf/blur-my-shell.ini"
 dconf load /org/gnome/shell/extensions/macos-control-center/glass/ < "$REPO_DIR/dconf/control-center-glass.ini"
-echo "Installed pi-macos-gnome. Log out and sign back in to reload GNOME Shell."
+
+if [ "$EDITION" = "air" ] && [ -f "$REPO_DIR/dconf/air.ini" ]; then
+  dconf load / < "$REPO_DIR/dconf/air.ini"
+  echo "Applied Air profile (4GB RAM tuning: live blur and animations disabled)."
+fi
+
+echo "Installed pi-macos-gnome (${EDITION}). Log out and sign back in to reload GNOME Shell."
