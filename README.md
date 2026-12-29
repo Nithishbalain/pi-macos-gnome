@@ -58,3 +58,11 @@ The goal is to make “boring Ubuntu” look clean, polished, and familiar — w
 4. Flash `macos27-pi5.img` with **Raspberry Pi Imager** (`Choose OS` → `Use custom`), then select **Edit Settings** in OS Customization to set your own username, password, Wi-Fi, and SSH keys before writing.
 5. If you flash with a tool that skips OS Customization (such as `dd` or Balena Etcher), the fallback login is `pi` / `raspberry`—change it right away on first boot with `passwd`.
 
+## Quick Bundle (Scripts & Presets Only)
+
+Pull just the `v0.1-beta` bundle from GitHub Packages using [ORAS](https://oras.land):
+
+```bash
+oras pull ghcr.io/nithishbalain/pi-macos-gnome:v0.1-beta
+tar -xzf pi-macos-gnome-v0.1-beta.tar.gz
+```
