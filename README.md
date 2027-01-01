@@ -86,6 +86,7 @@ Because pi‑macos‑gnome is still in early beta, a few rough edges are expecte
 - Occasional flicker when opening the overview or switching workspaces on Prism edition.
 
 ### Miscellaneous
+- Top bar menus can be slow the first few times they open after login (liquid glass). For speed, run `dconf write /org/gnome/shell/extensions/blur-my-shell/popup/blur false`.
 - Lock screen blur may temporarily disable after GNOME updates until presets are reapplied.
 - Spotlight search may lag during the first few uses while indexing finishes.
 
